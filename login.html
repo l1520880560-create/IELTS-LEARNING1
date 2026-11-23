@@ -121,7 +121,9 @@ button:disabled { opacity: .6; cursor: default; }
     }
     setTimeout(function () {
       var t = target();
-      if (A.roleOf && A.roleOf(u) === "L") t = "listening.html";
+      var goal = A.roleOf ? A.roleOf(u) : "A";
+      if (goal === "L") t = "listening.html";
+      else if (goal === "R") t = "reading/index.html";
       location.replace(t);
     }, 260);
   });

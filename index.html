@@ -99,22 +99,25 @@ setTimeout(function(){ document.getElementById('content').classList.add('show');
   try { s = JSON.parse(localStorage.getItem(A.key || "ielts_session_v1")); } catch (e) {}
   if (!s || !s.u) return;
   var role = A.roleOf ? A.roleOf(s.u) : "";
-  if (role !== "L") return;
+  if (role !== "L" && role !== "R") return;
 
+  var keep = role === "L" ? "listening.html" : "reading/index.html";
   var grid = document.querySelector(".grid");
   if (grid) {
     var cards = grid.querySelectorAll(".card");
     for (var i = 0; i < cards.length; i++) {
       var href = cards[i].getAttribute("href") || "";
-      if (href.indexOf("listening.html") < 0) cards[i].style.display = "none";
+      if (href.indexOf(keep) < 0) cards[i].style.display = "none";
     }
   }
   var sub = document.querySelector(".sub");
-  if (sub) sub.innerHTML = "听力专项账号：仅开放听力模块<br>阅读 · 写作 · 口语 未授权，如需开通请联系老师";
+  if (sub) sub.innerHTML = role === "L"
+    ? "听力专项账号：仅开放听力模块<br>阅读 · 写作 · 口语 未授权，如需开通请联系老师"
+    : "阅读专项账号：仅开放阅读模块<br>听力 · 写作 · 口语 未授权，如需开通请联系老师";
 
   if (/(^|[?&])deny=1/.test(location.search)) {
     var bar = document.createElement("div");
-    bar.textContent = "当前账号只开放听力模块，刚才访问的页面不在范围内。";
+    bar.textContent = "当前账号未开放刚才访问的页面，已返回首页。";
     bar.style.cssText = "max-width:920px;margin:0 auto 30px;padding:12px 16px;border-radius:10px;background:#fff5f5;border:1px solid #f3d5d5;color:#C00000;font-size:13px;text-align:center;";
     document.body.insertBefore(bar, document.body.firstChild);
   }
