@@ -119,7 +119,11 @@ button:disabled { opacity: .6; cursor: default; }
       go.disabled = false;
       return;
     }
-    setTimeout(function () { location.replace(target()); }, 260);
+    setTimeout(function () {
+      var t = target();
+      if (A.roleOf && A.roleOf(u) === "L") t = "listening.html";
+      location.replace(t);
+    }, 260);
   });
 
   iu.focus();
