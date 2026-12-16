@@ -98,7 +98,7 @@
   /* ---- 权限：lis* 仅听力；rea* 仅阅读 ---- */
   var LISTEN_ALLOW = {"": 1, "index.html": 1, "listening.html": 1, "listening_books.html": 1,
     "spot_dictation.html": 1, "dialogues.html": 1, "lectures.html": 1,
-    "numbers.html": 1, "vocab_study.html": 1, "login.html": 1};
+    "numbers.html": 1, "vocab_study.html": 1, "gongpai_dictation.html": 1, "login.html": 1};
   var READ_ALLOW = {"": 1, "index.html": 1, "login.html": 1};
 
   function relPath() {
