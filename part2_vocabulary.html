@@ -62,7 +62,11 @@ th{background:#eef4fa;color:#23334b}
 .dict-main input:focus{border-color:#1F4E79;box-shadow:0 0 0 3px rgba(31,78,121,.08)}
 .dict-hint{font-size:12px;color:#7b8794;margin-top:5px;line-height:1.6}
 .dict-ans{font-size:13px;font-weight:600;color:#1F4E79;margin-top:5px;line-height:1.6}
-.dict-mark{font-size:14px;font-weight:700;width:22px;text-align:center;flex:none;line-height:34px}
+.dict-actions{display:flex;flex-direction:column;align-items:center;gap:6px;flex:none;width:28px}
+.mini-btn{width:28px;height:28px;padding:0;display:flex;align-items:center;justify-content:center;border:1px solid #d5dde8;background:#fff;color:#1F4E79;border-radius:8px;cursor:pointer}
+.mini-btn:hover{background:#eef4fa;border-color:#1F4E79}
+.mini-btn svg{display:block}
+.dict-mark{font-size:14px;font-weight:700;width:22px;text-align:center;flex:none}
 .dict-mark.good{color:#16805b}
 .dict-mark.bad{color:#b52e38}
 @media(max-width:640px){.dict-grid{grid-template-columns:1fr}}
@@ -91,7 +95,7 @@ const data={"个人基本信息": {"国家与国籍": [["China", "中国", "tʃ�
 function statusText(s){let e=document.getElementById('status');if(e)e.textContent=s}
 function update(){document.getElementById('counter').textContent=`${Math.min(idx+1,rows.length)} / ${rows.length}`;document.getElementById('progress').value=Math.min(idx+1,rows.length);rows.forEach((w,i)=>{let el=document.getElementById('item'+i);if(el)el.classList.toggle('active',i===idx)})}
 function reorder(){stop();rows=document.getElementById('order').value==='random'?shuffle(source):[...source];idx=0;buildDictGrid();update();statusText('已调整顺序')}
-function buildDictGrid(){let g=document.getElementById('dictGrid');if(!g)return;g.innerHTML=rows.map((w,i)=>`<div class="dict-item" id="item${i}"><span class="dict-no">${i+1}</span><div class="dict-main"><input id="ans${i}" placeholder="写下听到的单词" autocomplete="off" autocapitalize="off" spellcheck="false" onkeydown="onAnsKey(event,${i})"><div class="dict-hint" id="hint${i}" hidden>${w[1]} · /${w[2]}/</div><div class="dict-ans" id="ansText${i}" hidden></div></div><span class="dict-mark" id="mark${i}"></span></div>`).join('')}
+function buildDictGrid(){let g=document.getElementById('dictGrid');if(!g)return;g.innerHTML=rows.map((w,i)=>`<div class="dict-item" id="item${i}"><span class="dict-no">${i+1}</span><div class="dict-main"><input id="ans${i}" placeholder="写下听到的单词" autocomplete="off" autocapitalize="off" spellcheck="false" onkeydown="onAnsKey(event,${i})"><div class="dict-hint" id="hint${i}" hidden>${w[1]} · /${w[2]}/</div><div class="dict-ans" id="ansText${i}" hidden></div></div><div class="dict-actions"><button class="mini-btn" onclick="single(${i})" title="播放该词" aria-label="播放 ${w[0]}"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg></button><span class="dict-mark" id="mark${i}"></span></div></div>`).join('')}
 function renderHints(){let on=document.getElementById('showHint')&&document.getElementById('showHint').checked;rows.forEach((w,i)=>{let h=document.getElementById('hint'+i);if(h)h.hidden=!on})}
 function onAnsKey(e,i){if(e.key==='Enter'){e.preventDefault();let n=document.getElementById('ans'+(i+1));if(n)n.focus()}}
 function grade(){if(!rows.length)return;stop();graded=true;let ok=0,bad=0;rows.forEach((w,i)=>{let inp=document.getElementById('ans'+i);let val=(inp?inp.value:'').trim().toLowerCase().replace(/\s+/g,' ');let std=w[0].toLowerCase();let good=val!==''&&val===std;let item=document.getElementById('item'+i);let mk=document.getElementById('mark'+i);let at=document.getElementById('ansText'+i);if(good){ok++;item.classList.add('ok');item.classList.remove('bad');mk.textContent='✓';mk.className='dict-mark good';marks[key(w)]='good'}else{bad++;item.classList.add('bad');item.classList.remove('ok');mk.textContent='✗';mk.className='dict-mark bad';marks[key(w)]='bad'}if(at){at.hidden=false;at.textContent=w[0]+' · '+w[1]}});save();statusText(`批改完成：答对 ${ok} 个，写错 ${bad} 个`);let c=document.getElementById('counter');if(c)c.textContent=ok+' / '+rows.length}
